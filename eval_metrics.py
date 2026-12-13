@@ -8,6 +8,7 @@ while all metrics are read from the raw environment.
 import argparse
 import copy
 import json
+import os
 
 import numpy as np
 from sb3_contrib import MaskablePPO
@@ -115,14 +116,14 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="model_maskable_v3.zip")
-    parser.add_argument("--vecnorm", default="vecnormalize_maskable_v3.pkl")
+    parser.add_argument("--model", default="maskable_ppo/model_maskable_ppo.zip")
+    parser.add_argument("--vecnorm", default="maskable_ppo/vecnormalize_maskable_ppo.pkl")
     parser.add_argument("--episodes", type=int, default=20)
     parser.add_argument("--seed0", type=int, default=1000)
     parser.add_argument(
         "--candidate",
         action="store_true",
-        help="Use the A2C-style NormalizeFeatures environment for a v3 candidate model",
+        help="Use the A2C-style NormalizeFeatures environment for a maskable PPO candidate model",
     )
     parser.add_argument("--json", default=None, help="Optional path to save the metrics as JSON")
     args = parser.parse_args()
@@ -143,6 +144,7 @@ def main():
     print(f"{'column_histogram':>20}: {metrics['column_histogram']}")
 
     if args.json:
+        os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(metrics, f, indent=2)
 

@@ -5,8 +5,8 @@ A2C v8/v10 branch (``candidate_env.make_env``), while illegal placements are
 removed by MaskablePPO's action mask instead of being penalized.
 
 Examples (run from ``ISIA-RL``):
-    .venv\\Scripts\\python.exe train_maskable_v3.py --steps 400000
-    .venv\\Scripts\\python.exe train_maskable_v3.py --steps 1000000 --resume
+    .venv\\Scripts\\python.exe train_maskable_ppo.py --steps 400000
+    .venv\\Scripts\\python.exe train_maskable_ppo.py --steps 1000000 --resume
 
 ``--steps`` is the total target, not an increment, so a resumed run continues
 from the saved checkpoint until ``model.num_timesteps`` reaches that value.
@@ -133,12 +133,14 @@ def build_model(venv, args):
 
 def output_paths(tag):
     suffix = f"_{tag}" if tag else ""
+    root = f"maskable_ppo{suffix}"
     return {
-        "model": f"model_maskable_v3{suffix}.zip",
-        "vecnorm": f"vecnormalize_maskable_v3{suffix}.pkl",
-        "best": f"./best_maskable_v3{suffix}",
-        "log": f"./eval_maskable_v3{suffix}",
-        "checkpoints": f"./checkpoints_maskable_v3{suffix}",
+        "root": root,
+        "model": f"{root}/model_maskable_ppo.zip",
+        "vecnorm": f"{root}/vecnormalize_maskable_ppo.pkl",
+        "best": f"{root}/best",
+        "log": f"{root}/eval",
+        "checkpoints": f"{root}/checkpoints",
     }
 
 
@@ -166,6 +168,7 @@ def parse_args():
 def main():
     args = parse_args()
     paths = output_paths(args.tag)
+    os.makedirs(paths["root"], exist_ok=True)
 
     if args.resume and os.path.isfile(paths["model"]) and os.path.isfile(paths["vecnorm"]):
         print(f"Resuming from {paths['model']} / {paths['vecnorm']}")
@@ -220,7 +223,7 @@ def main():
         CheckpointCallback(
             save_freq=max(1, args.save_every // args.n_envs),
             save_path=paths["checkpoints"],
-            name_prefix="maskable_v3",
+            name_prefix="maskable_ppo",
             save_vecnormalize=True,
         ),
     ]
