@@ -98,6 +98,15 @@ class GroupedActionsObservations(gym.ObservationWrapper):
         """
         return action // 4, action % 4
 
+    def action_masks(self) -> np.ndarray:
+        """Return the legal-action mask as booleans for MaskablePPO.
+
+        ``MaskablePPO`` calls this method on the (vectorized) environment before
+        every rollout step and never samples a masked action. The same mask is
+        also exposed in ``info["action_mask"]`` for single-env evaluation.
+        """
+        return np.asarray(self.legal_actions_mask, dtype=bool)
+
     def collision_with_frame(self, tetromino: Tetromino, x: int, y: int) -> bool:
         """Check if the tetromino collides with the frame.
 
@@ -168,8 +177,11 @@ class GroupedActionsObservations(gym.ObservationWrapper):
                     self.legal_actions_mask[self.encode_action(x_base, r)] = 0
                     grouped_board_obs.append(np.ones_like(board_obs))
                 elif self.env.unwrapped.collision(t, x, y):
-                    # game over placement
-                    grouped_board_obs.append(np.zeros_like(board_obs))
+                    # Game-over placement: encode a full board instead of an
+                    # empty one. Otherwise a fatal placement would look like
+                    # the best possible afterstate (height 0, no holes) to the
+                    # policy and value networks.
+                    grouped_board_obs.append(np.ones_like(board_obs))
                 else:
                     # regular placement
                     grouped_board_obs.append(

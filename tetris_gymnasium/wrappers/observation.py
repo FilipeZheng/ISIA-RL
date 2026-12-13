@@ -257,8 +257,10 @@ class FeatureVectorObservation(gym.ObservationWrapper):
         board_obs = observation["board"]
         active_tetromino_mask = observation["active_tetromino_mask"]
 
-        # mask out the active tetromino
-        board_obs[active_tetromino_mask] = 0
+        # Mask out the active tetromino. The mask is stored as uint8 by the
+        # environment, so convert it to bool: integer fancy-indexing would
+        # select rows instead of masking individual cells.
+        board_obs[active_tetromino_mask.astype(bool)] = 0
         # crop the board to remove padding
         board_obs = board_obs[
             0 : -self.env.unwrapped.padding,

@@ -9,10 +9,9 @@ class RewardsMapping:
     The mapping can be extended to include additional rewards.
     """
 
-    alife: float = 0.1
+    alife: float = 1.5
     clear_line: float = 10
-    game_over: float = 0
-    invalid_action: float = -0.1
+    game_over: float = -50
+    invalid_action: float = -10
     height: float = -0.5
-    covered: float = -3
-    good_slide: float = 2
+    covered: float = -1

@@ -10,7 +10,7 @@ from stable_baselines3.common.vec_env import (
 from stable_baselines3.common.callbacks import CheckpointCallback
 
 from dataclasses import replace
-from tetris0 import make_env as original_make_env
+from candidate_env import make_base_env as original_make_env
 
 
 class IllegalActionPenalty(gym.Wrapper):
