@@ -38,19 +38,11 @@ Default training setup: 8 `SubprocVecEnv` workers, `n_steps=128`,
 `batch_size=256`, 4 epochs, `lr=3e-4`, `gamma=0.997`, GAE `0.95`, clip `0.2`,
 entropy coefficient annealed `0.05 -> 0.01` over 400k steps, 500-step episodes.
 
-## Running
-
-Run everything from the `ISIA-RL` folder. The virtual environment lives one
-directory up:
-
-```powershell
-cd C:\Users\kkeoz\Downloads\Gymnasium\ISIA-RL
-```
 
 ### Train from scratch
 
-```powershell
-..\.venv\Scripts\python.exe train_maskable_v3.py --steps 400000
+```
+python train_maskable_v3.py --steps 400000
 ```
 
 ### Resume to an absolute target
@@ -58,8 +50,9 @@ cd C:\Users\kkeoz\Downloads\Gymnasium\ISIA-RL
 `--steps` is the **total** target, not an additional amount. For example, to
 continue the saved model until it reaches 1M steps:
 
-```powershell
-..\.venv\Scripts\python.exe train_maskable_v3.py --steps 1000000 --resume
+
+```
+python train_maskable_v3.py --steps 1000000 --resume
 ```
 
 `--resume` reads `model_maskable_v3.zip` and
@@ -83,8 +76,8 @@ Useful flags:
 The `--candidate` flag is required for v3 models because it selects the
 `NormalizeFeatures` environment.
 
-```powershell
-..\.venv\Scripts\python.exe eval_metrics.py --candidate `
+```
+python eval_metrics.py --candidate `
   --model model_maskable_v3.zip `
   --vecnorm vecnormalize_maskable_v3.pkl `
   --episodes 20 --seed0 1000 --json v3_metrics_1M.json
@@ -92,8 +85,8 @@ The `--candidate` flag is required for v3 models because it selects the
 
 Evaluate a checkpoint:
 
-```powershell
-..\.venv\Scripts\python.exe eval_metrics.py --candidate `
+```
+python eval_metrics.py --candidate `
   --model checkpoints_maskable_v3/maskable_v3_500384_steps.zip `
   --vecnorm checkpoints_maskable_v3/maskable_v3_vecnormalize_500384_steps.pkl `
   --episodes 20
@@ -106,14 +99,14 @@ metrics rather than the shaped training reward.
 
 ### Watch
 
-```powershell
-..\.venv\Scripts\python.exe watch_v3.py --seed 1000 --delay 100
+```
+python watch_v3.py --seed 1000 --delay 100
 ```
 
 Watch a checkpoint with a longer episode limit:
 
-```powershell
-..\.venv\Scripts\python.exe watch_v3.py `
+```
+python watch_v3.py `
   --model checkpoints_maskable_v3/maskable_v3_500384_steps.zip `
   --vecnorm checkpoints_maskable_v3/maskable_v3_vecnormalize_500384_steps.pkl `
   --max-steps 5000 --delay 80
