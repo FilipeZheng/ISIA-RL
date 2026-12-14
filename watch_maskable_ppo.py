@@ -1,4 +1,4 @@
-"""Watch a maskable PPO checkpoint play Tetris in an OpenCV window.
+﻿"""Watch a maskable PPO checkpoint play Tetris in an OpenCV window.
 
 This is the masked-PPO counterpart of ``watch_a2c.py``: it loads the custom
 candidate policy and, crucially, passes the action mask on every prediction.
@@ -7,8 +7,8 @@ Run from the ``ISIA-RL`` folder, for example::
 
     .venv\\Scripts\\python.exe watch_maskable_ppo.py --seed 1000 --delay 100
     .venv\\Scripts\\python.exe watch_maskable_ppo.py \
-        --model maskable_ppo/checkpoints/maskable_ppo_100000_steps.zip \
-        --vecnorm maskable_ppo/checkpoints/maskable_ppo_vecnormalize_100000_steps.pkl
+        --model maskable_ppo/baseline/checkpoints/maskable_ppo_100000_steps.zip \
+        --vecnorm maskable_ppo/baseline/checkpoints/maskable_ppo_vecnormalize_100000_steps.pkl
 
 Controls: q / Esc quits, space pauses, n steps once while paused,
 + / = speeds up, - slows down.
@@ -99,8 +99,8 @@ def set_max_steps(env, max_steps):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="maskable_ppo/model_maskable_ppo.zip")
-    parser.add_argument("--vecnorm", default="maskable_ppo/vecnormalize_maskable_ppo.pkl")
+    parser.add_argument("--model", default="maskable_ppo/baseline/model_maskable_ppo.zip")
+    parser.add_argument("--vecnorm", default="maskable_ppo/baseline/vecnormalize_maskable_ppo.pkl")
     parser.add_argument(
         "--no-vecnorm",
         action="store_true",
@@ -186,3 +186,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

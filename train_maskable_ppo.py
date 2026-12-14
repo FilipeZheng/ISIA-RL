@@ -5,13 +5,16 @@ A2C v8/v10 branch (``candidate_env.make_env``), while illegal placements are
 removed by MaskablePPO's action mask instead of being penalized.
 
 Examples (run from ``ISIA-RL``):
-    .venv\\Scripts\\python.exe train_maskable_ppo.py --steps 400000
-    .venv\\Scripts\\python.exe train_maskable_ppo.py --steps 1000000 --resume
+    python train_maskable_ppo.py --steps 400000
+    python train_maskable_ppo.py --steps 1000000 --resume
+    python train_maskable_ppo.py --config maskable_ppo/random_search/best_config.json \\
+        --steps 1000000 --out-dir maskable_ppo/tuned
 
 ``--steps`` is the total target, not an increment, so a resumed run continues
 from the saved checkpoint until ``model.num_timesteps`` reaches that value.
 """
 import argparse
+import json
 import os
 
 import numpy as np
@@ -131,9 +134,12 @@ def build_model(venv, args):
     )
 
 
-def output_paths(tag):
-    suffix = f"_{tag}" if tag else ""
-    root = f"maskable_ppo{suffix}"
+def output_paths(tag, out_dir=None):
+    if out_dir:
+        root = out_dir
+    else:
+        suffix = f"_{tag}" if tag else ""
+        root = f"maskable_ppo{suffix}"
     return {
         "root": root,
         "model": f"{root}/model_maskable_ppo.zip",
@@ -150,6 +156,16 @@ def parse_args():
     parser.add_argument("--n-envs", type=int, default=N_ENVS)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--tag", default="", help="Suffix for output paths (smoke tests)")
+    parser.add_argument(
+        "--out-dir",
+        default=None,
+        help="Explicit output directory (overrides --tag), e.g. maskable_ppo/tuned",
+    )
+    parser.add_argument(
+        "--config",
+        default=None,
+        help="JSON file with learning_rate, ent_start, ent_end, ent_horizon, n_steps, n_epochs",
+    )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dummy", action="store_true", help="Use DummyVecEnv (debugging)")
     parser.add_argument("--eval-every", type=int, default=50_000)
@@ -162,12 +178,29 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--n-epochs", type=int, default=4)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.config:
+        with open(args.config, encoding="utf-8") as f:
+            config = json.load(f)
+        for key in (
+            "learning_rate",
+            "ent_start",
+            "ent_end",
+            "ent_horizon",
+            "n_steps",
+            "n_epochs",
+        ):
+            if key in config:
+                setattr(args, key, config[key])
+        print(f"Loaded hyperparameters from {args.config}")
+
+    return args
 
 
 def main():
     args = parse_args()
-    paths = output_paths(args.tag)
+    paths = output_paths(args.tag, args.out_dir)
     os.makedirs(paths["root"], exist_ok=True)
 
     if args.resume and os.path.isfile(paths["model"]) and os.path.isfile(paths["vecnorm"]):

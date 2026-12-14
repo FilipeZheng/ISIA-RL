@@ -55,6 +55,7 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
 
     actions = np.zeros(40, dtype=np.int64)
     lines = episodes = pieces = fatal = 0
+    clear_counts = {1: 0, 2: 0, 3: 0, 4: 0}
     ep_lengths = []
     holes, bumpiness, max_heights, rewards = [], [], [], []
 
@@ -75,7 +76,10 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
 
             obs, reward, terminated, truncated, info = env.step(action)
             rewards.append(float(reward))
-            lines += int(info.get("lines_cleared", 0))
+            cleared = int(info.get("lines_cleared", 0))
+            lines += cleared
+            if cleared in clear_counts:
+                clear_counts[cleared] += 1
 
             board = info.get("board")
             if board is not None:
@@ -92,6 +96,13 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
 
     columns = actions.reshape(10, 4).sum(axis=1)
     rewards = np.asarray(rewards)
+    total_clears = sum(clear_counts.values())
+    line_clear_reward = (
+        clear_counts[1] * 20
+        + clear_counts[2] * 60
+        + clear_counts[3] * 120
+        + clear_counts[4] * 200
+    )
     return {
         "episodes": episodes,
         "lines": lines,
@@ -99,6 +110,19 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
         "lines_per_piece": lines / max(1, pieces),
         "pieces_per_episode": pieces / max(1, episodes),
         "fatal_pick_rate": fatal / max(1, pieces),
+        "clears": clear_counts[1] + clear_counts[2] + clear_counts[3] + clear_counts[4],
+        "singles": clear_counts[1],
+        "doubles": clear_counts[2],
+        "triples": clear_counts[3],
+        "tetrises": clear_counts[4],
+        "clears_per_piece": total_clears / max(1, pieces),
+        "singles_per_piece": clear_counts[1] / max(1, pieces),
+        "doubles_per_piece": clear_counts[2] / max(1, pieces),
+        "triples_per_piece": clear_counts[3] / max(1, pieces),
+        "tetrises_per_piece": clear_counts[4] / max(1, pieces),
+        "mean_lines_per_clear": lines / max(1, total_clears),
+        "tetris_line_share": (4 * clear_counts[4]) / max(1, lines),
+        "line_clear_reward_per_piece": line_clear_reward / max(1, pieces),
         "action_entropy": entropy(actions),
         "column_entropy": entropy(columns),
         "columns_used": int(np.count_nonzero(columns)),
@@ -108,6 +132,7 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
         "mean_holes": float(np.mean(holes)) if holes else 0.0,
         "mean_bumpiness": float(np.mean(bumpiness)) if bumpiness else 0.0,
         "reward_mean": float(rewards.mean()),
+        "reward_per_piece": float(rewards.mean()),
         "reward_std": float(rewards.std()),
         "reward_min": float(rewards.min()),
         "reward_max": float(rewards.max()),
@@ -116,8 +141,8 @@ def evaluate(model_path, vecnorm_path, n_episodes=20, seed0=1000, candidate=Fals
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="maskable_ppo/model_maskable_ppo.zip")
-    parser.add_argument("--vecnorm", default="maskable_ppo/vecnormalize_maskable_ppo.pkl")
+    parser.add_argument("--model", default="maskable_ppo/baseline/model_maskable_ppo.zip")
+    parser.add_argument("--vecnorm", default="maskable_ppo/baseline/vecnormalize_maskable_ppo.pkl")
     parser.add_argument("--episodes", type=int, default=20)
     parser.add_argument("--seed0", type=int, default=1000)
     parser.add_argument(
@@ -135,9 +160,14 @@ def main():
     print("\n=== Evaluation metrics ===")
     for key in (
         "episodes", "lines", "lines_per_episode", "lines_per_piece",
-        "pieces_per_episode", "fatal_pick_rate", "action_entropy",
+        "pieces_per_episode", "fatal_pick_rate", "clears",
+        "singles", "doubles", "triples", "tetrises",
+        "singles_per_piece", "doubles_per_piece", "triples_per_piece",
+        "tetrises_per_piece", "mean_lines_per_clear", "tetris_line_share",
+        "line_clear_reward_per_piece", "action_entropy",
         "column_entropy", "columns_used", "mean_max_height", "mean_holes",
-        "mean_bumpiness", "reward_mean", "reward_std", "reward_min", "reward_max",
+        "mean_bumpiness", "reward_mean", "reward_per_piece", "reward_std",
+        "reward_min", "reward_max",
     ):
         value = metrics[key]
         print(f"{key:>20}: {value:.4f}" if isinstance(value, float) else f"{key:>20}: {value}")

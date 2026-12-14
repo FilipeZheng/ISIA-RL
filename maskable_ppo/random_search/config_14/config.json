@@ -1,0 +1,12 @@
+{
+  "learning_rate": 0.000149,
+  "schedule": "const_0.03",
+  "ent_start": 0.03,
+  "ent_end": 0.03,
+  "ent_horizon": 100000,
+  "n_steps": 512,
+  "n_epochs": 8,
+  "batch_size": 256,
+  "n_envs": 8,
+  "config_id": 14
+}
