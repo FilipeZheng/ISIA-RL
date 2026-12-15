@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15T19:49:34",
+  "games": 20,
+  "first_seed": 1,
+  "max_moves": 2000,
+  "pieces": "7-piece bag",
+  "models": [
+    {
+      "name": "model-v4_hold (DQN)",
+      "file": ".\\DQN\\model-v4_hold.zip",
+      "algorithm": "DQN",
+      "environment": "tetris_dqn2 (hold)"
+    },
+    {
+      "name": "a2c_v10_800000_steps (A2C)",
+      "file": ".\\A2C\\checkpoints\\v10\\a2c_v10_800000_steps.zip",
+      "algorithm": "A2C",
+      "environment": "train_a2c_v10_long"
+    },
+    {
+      "name": "best_model (MaskablePPO)",
+      "file": ".\\MaskedPPO\\maskable_ppo\\baseline\\best\\best_model.zip",
+      "algorithm": "MaskablePPO",
+      "environment": "candidate_env"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15T19:16:59",
+  "games": 20,
+  "first_seed": 1,
+  "max_moves": 2000,
+  "pieces": "7-piece bag",
+  "models": [
+    {
+      "name": "best/best_model (MaskablePPO) [1]",
+      "file": "MaskedPPO/maskable_ppo/reward_per_piece/best/best_model.zip",
+      "algorithm": "MaskablePPO",
+      "environment": "candidate_env"
+    },
+    {
+      "name": "baseline/model_maskable_ppo (MaskablePPO) [2]",
+      "file": "MaskedPPO/maskable_ppo/baseline/model_maskable_ppo.zip",
+      "algorithm": "MaskablePPO",
+      "environment": "candidate_env"
+    },
+    {
+      "name": "best/best_model (MaskablePPO) [3]",
+      "file": "MaskedPPO/maskable_ppo/baseline/best/best_model.zip",
+      "algorithm": "MaskablePPO",
+      "environment": "candidate_env"
+    },
+    {
+      "name": "reward_per_piece/model_maskable_ppo (MaskablePPO) [4]",
+      "file": "MaskedPPO/maskable_ppo/reward_per_piece/model_maskable_ppo.zip",
+      "algorithm": "MaskablePPO",
+      "environment": "candidate_env"
+    }
+  ]
+}

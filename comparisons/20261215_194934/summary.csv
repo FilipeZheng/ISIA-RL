@@ -1,0 +1,4 @@
+model,algorithm,environment,file,games,score_mean,score_sd,lines_mean,lines_sd,pieces_mean,pieces_sd,moves_mean,moves_sd,illegal_mean,illegal_sd,lines_per_piece_mean,lines_per_piece_sd,holes_mean,holes_sd,height_mean,height_sd,reward_mean,reward_sd,max_score,reached_limit_pct
+model-v4_hold (DQN),DQN,tetris_dqn2 (hold),.\DQN\model-v4_hold.zip,20,26954.0,706.961,794.8,1.288,2000.0,0.0,2000.0,0.0,0.0,0.0,0.397,0.001,0.55,0.269,8.921,0.363,28940.8,704.308,28740,100.0
+a2c_v10_800000_steps (A2C),A2C,train_a2c_v10_long,.\A2C\checkpoints\v10\a2c_v10_800000_steps.zip,20,10900.0,295.432,798.0,1.265,2000.0,0.0,2000.0,0.0,0.0,0.0,0.399,0.001,0.302,0.097,3.804,0.128,21877.45,296.098,11540,100.0
+best_model (MaskablePPO),MaskablePPO,candidate_env,.\MaskedPPO\maskable_ppo\baseline\best\best_model.zip,20,17846.0,4706.61,720.7,192.162,1816.75,475.46,1816.75,475.46,0.0,0.0,0.394,0.011,1.613,0.333,8.098,0.244,27763.525,7346.256,20650,85.0

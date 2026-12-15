@@ -1,0 +1,4 @@
+agent,games,reached_limit,game_overs,mean_steps,mean_lines,mean_score,mean_singles,mean_doubles,mean_triples,mean_quads,mean_illegal,mean_empty
+V8_700k,20,20,0,10000.0,3998.05,53992.5,2825.35,489.4,53.1,8.65,0.0,4.0
+V10_800k,20,20,0,10000.0,3997.95,54337.5,2797.1,499.65,56.05,8.35,0.0,3.85
+Heuristic,20,3,17,4498.1,1785.8,24504.0,1297.35,174.95,33.65,9.4,0.0,0.0
