@@ -1,0 +1,199 @@
+{
+ "id": "867c7d90270d",
+ "params": {
+  "target_update_interval": 500
+ },
+ "seed": 3,
+ "timesteps": 200000,
+ "train_time_s": 1423.0302231311798,
+ "final": {
+  "reward": -374.35,
+  "reward_std": 169.22064738086777,
+  "lines": 0.0,
+  "lines_std": 0.0,
+  "steps": 19.45,
+  "steps_std": 15.973337159153687
+ },
+ "curve": [
+  {
+   "t": 10000,
+   "reward": -53.2,
+   "reward_std": 3.059411708155671,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 8.6,
+   "steps_std": 1.0198039027185568
+  },
+  {
+   "t": 20000,
+   "reward": -635.2,
+   "reward_std": 151.9320900929096,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 63.4,
+   "steps_std": 16.65653025092561
+  },
+  {
+   "t": 30000,
+   "reward": -1676.4,
+   "reward_std": 115.38214766591926,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 158.0,
+   "steps_std": 9.797958971132712
+  },
+  {
+   "t": 40000,
+   "reward": -1740.8,
+   "reward_std": 89.50173182681998,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 159.6,
+   "steps_std": 10.248902380255165
+  },
+  {
+   "t": 50000,
+   "reward": -1563.0,
+   "reward_std": 197.285579807547,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 138.6,
+   "steps_std": 19.744366285095097
+  },
+  {
+   "t": 60000,
+   "reward": -1313.6,
+   "reward_std": 84.39336466808277,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 114.4,
+   "steps_std": 9.971960689854328
+  },
+  {
+   "t": 70000,
+   "reward": -1158.6,
+   "reward_std": 179.49774371841,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 97.6,
+   "steps_std": 16.426807358704856
+  },
+  {
+   "t": 80000,
+   "reward": -1088.6,
+   "reward_std": 172.67032171163638,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 91.6,
+   "steps_std": 15.90723106011854
+  },
+  {
+   "t": 90000,
+   "reward": -948.6,
+   "reward_std": 19.602040710089344,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 79.0,
+   "steps_std": 1.4142135623730951
+  },
+  {
+   "t": 100000,
+   "reward": -948.6,
+   "reward_std": 19.602040710089344,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 79.0,
+   "steps_std": 1.4142135623730951
+  },
+  {
+   "t": 110000,
+   "reward": -815.6,
+   "reward_std": 170.13477010887576,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 66.2,
+   "steps_std": 16.9162643630324
+  },
+  {
+   "t": 120000,
+   "reward": -815.6,
+   "reward_std": 170.13477010887576,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 66.2,
+   "steps_std": 16.9162643630324
+  },
+  {
+   "t": 130000,
+   "reward": -750.8,
+   "reward_std": 162.4184718558822,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 59.4,
+   "steps_std": 16.835676404587968
+  },
+  {
+   "t": 140000,
+   "reward": -615.0,
+   "reward_std": 23.047776465420693,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 46.0,
+   "steps_std": 1.0954451150103321
+  },
+  {
+   "t": 150000,
+   "reward": -406.6,
+   "reward_std": 166.10069235256066,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 24.2,
+   "steps_std": 17.405746177627663
+  },
+  {
+   "t": 160000,
+   "reward": -406.6,
+   "reward_std": 166.10069235256066,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 24.2,
+   "steps_std": 17.405746177627663
+  },
+  {
+   "t": 170000,
+   "reward": -406.6,
+   "reward_std": 166.10069235256066,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 24.2,
+   "steps_std": 17.405746177627663
+  },
+  {
+   "t": 180000,
+   "reward": -406.6,
+   "reward_std": 166.10069235256066,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 24.2,
+   "steps_std": 17.405746177627663
+  },
+  {
+   "t": 190000,
+   "reward": -340.4,
+   "reward_std": 139.68908332436004,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 17.2,
+   "steps_std": 14.4138821973818
+  },
+  {
+   "t": 200000,
+   "reward": -340.4,
+   "reward_std": 139.68908332436004,
+   "lines": 0.0,
+   "lines_std": 0.0,
+   "steps": 17.2,
+   "steps_std": 14.4138821973818
+  }
+ ]
+}
