@@ -61,7 +61,7 @@ from tetris_gymnasium.wrappers.grouped import GroupedActionsObservations
 from tetris_gymnasium.wrappers.observation import FeatureVectorObservation
 
 N_ENVS = 8
-TOTAL_TIMESTEPS = 300_000
+TOTAL_TIMESTEPS = 250_000
 # Default files and folders live next to this script, wherever it is run from.
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(HERE, "model_dqn2.zip")
@@ -157,7 +157,7 @@ class PlacementObservations(GroupedActionsObservations):
         return onehot.ravel()
 
 
-def make_env(render_mode=None, use_hold=False, random_pieces=True, show_queue=True):
+def make_env(render_mode=None, use_hold=False, random_pieces=False, show_queue=True):
     """Tetris where each action is a (column, rotation) placement.
 
     ``use_hold=True`` adds the same placements again for the held piece.

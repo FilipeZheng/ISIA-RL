@@ -203,6 +203,7 @@ def play_game(agent, env, seed=None, max_moves=2000, render=False, delay=100):
             heights.append(game.get_stack_height())
         if render:
             env.render()
+            cv2.setWindowProperty("Tetris Gymnasium", cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
             cv2.waitKey(delay)
     return {
         "seed": seed,

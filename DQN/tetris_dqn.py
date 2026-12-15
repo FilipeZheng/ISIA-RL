@@ -38,7 +38,7 @@ from tetris_gymnasium.wrappers.observation import FeatureVectorObservation
 from tetris_gymnasium.mappings.rewards import RewardsMapping
 
 N_ENVS = 8
-TOTAL_TIMESTEPS = 1000000
+TOTAL_TIMESTEPS = 200000
 # Default files and folders live next to this script, wherever it is run from.
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(HERE, "model_dqn.zip")

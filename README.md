@@ -31,7 +31,7 @@ ISIA-RL/
 │   ├── run_model.py          watch a DQN model play
 │   ├── compare_models.py     compare DQN models (older, DQN-only version of the root compare_models.py)
 │   ├── plot_eval.py          plot a training run's evaluation log
-│   ├── model-v1.zip … model-v4_hold.zip, model-random.zip   trained models
+│   ├── model-v0.zip … model-v4_hold.zip, model-random.zip   trained models
 │   ├── vecnormalize_dqn2.pkl reward-normalization statistics of the last tetris_dqn2.py run
 │   ├── best_dqn/, best_dqn2/                  best model of each training run
 │   ├── checkpoints_dqn/, checkpoints_dqn2/    periodic checkpoints
@@ -148,15 +148,15 @@ All `tetris_dqn2.py` runs write to the same files (`model_dqn2.zip`,
 starting a new run. A run stops with an error if the saved model was trained
 with the other `--hold` setting.
 
-**Trained models**, all from `tetris_dqn2.py` except the first:
+**Trained models**, all from `tetris_dqn2.py` except v0:
 
 | File | Version |
 |---|---|
-| `best_dqn/best_model.zip` | `tetris_dqn.py` |
+| `model-v0.zip` | `tetris_dqn.py`, saved after 40k steps (40 × 20). The same model as `best_dqn/best_model.zip` |
 | `model-v1.zip`, `model-v2.zip` | before the next pieces were added to the observation (40 × 22) |
 | `model-v3_queue.zip` | with the next 4 pieces (40 × 50) |
 | `model-v4_hold.zip` | with hold (80 × 57) |
-| `model-random.zip` | with hold, a later run (trained on the 7-piece bag despite its name) |
+| `model-random.zip` | with hold, a later run trained with random pieces instead of bag |
 
 ## A2C
 
@@ -336,6 +336,12 @@ comparison was made with the older `DQN/compare_models.py`, which counts every
 move as a piece placed. For v4 that makes no difference: the root
 `compare_models.py` gave exactly the same numbers, with no illegal moves. v1–v3
 were not re-run.
+
+v0 (`tetris_dqn.py`) was not part of this comparison. In short tests it cleared
+no lines and lost within about 15 pieces, choosing many illegal placements: it
+had not learned to play. v1 differs from it in several ways at once (the shared
+network, two extra features, and 400k training steps instead of 40k), so the
+gap can't be put down to any one of them.
 
 ### Other results
 
